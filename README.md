@@ -40,7 +40,7 @@ The same scan can be reused at hospital check-in, for medication dispensing, and
 This repo includes a small, working Python prototype of the Enroll → Scan → Identify pipeline. It runs on **synthetic (simulated) ECG data**, so no real patient data is involved.
 
 ```bash
-git clone https://github.com/<your-username>/emergenbeat.git
+git clone https://github.com/shuhanjin936/emergenbeat.git
 cd emergenbeat
 pip install -r requirements.txt
 
