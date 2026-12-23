@@ -46,9 +46,16 @@ class MatchResult:
 class HeartbeatDatabase:
     """Stores enrolled patients and matches new ECG scans against them."""
 
-    def __init__(self, n_components: int = 2, random_state: int = 0):
+    def __init__(self, n_components: int = 2, random_state: int = 0, holdout_fraction: float = 0.0,
+                 match_margin: float = MATCH_MARGIN):
+        """holdout_fraction > 0: fit each patient's GMM on part of their enrollment beats and compute their
+        reference ("own") score on the held-out rest. Scoring the same beats the model was trained on is
+        optimistic (in-sample), which makes the threshold too strict; held-out beats look like a real new scan.
+        match_margin: how far below the reference score a scan may fall and still match (lower = stricter)."""
         self.n_components = n_components
         self.random_state = random_state
+        self.holdout_fraction = holdout_fraction
+        self.match_margin = match_margin
         self._beats: dict[str, np.ndarray] = {}      # patient_id -> feature table
         self._models: dict[str, GaussianMixture] = {}
         self._own_scores: dict[str, float] = {}       # each patient's score on their own enrollment
@@ -76,15 +83,19 @@ class HeartbeatDatabase:
 
         for patient_id, beats in self._beats.items():
             scaled = self._scaler.transform(beats)
+            fit_beats, ref_beats = scaled, scaled
+            if self.holdout_fraction > 0:
+                n_ref = max(3, int(len(scaled) * self.holdout_fraction))
+                fit_beats, ref_beats = scaled[:-n_ref], scaled[-n_ref:]   # later beats = held-out reference
             gmm = GaussianMixture(
                 n_components=self.n_components,
                 covariance_type="diag",
                 reg_covar=0.05,          # keeps the model from being over-confident
                 random_state=self.random_state,
             )
-            gmm.fit(scaled)
+            gmm.fit(fit_beats)
             self._models[patient_id] = gmm
-            self._own_scores[patient_id] = self._score(patient_id, scaled)
+            self._own_scores[patient_id] = self._score(patient_id, ref_beats)
         self._needs_training = False
 
     # ---------------------------------------------------------------- matching
@@ -107,7 +118,13 @@ class HeartbeatDatabase:
         return {pid: self._score(pid, scaled) for pid in self._models}
 
     def _is_confident(self, patient_id: str, score: float) -> bool:
-        return score >= self._own_scores[patient_id] - MATCH_MARGIN
+        return score >= self._own_scores[patient_id] - self.match_margin
+
+    def relative_score(self, patient_id: str, score: float) -> float:
+        """score minus that patient's reference score; a scan matches if this is >= -match_margin."""
+        if self._needs_training:
+            self._train()
+        return score - self._own_scores[patient_id]
 
     def identify(self, raw_ecg: np.ndarray) -> MatchResult:
         """Who is this? Compare a scan against everyone in the database."""
