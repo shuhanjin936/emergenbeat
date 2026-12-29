@@ -4,7 +4,7 @@
 
 ![EmergenBeat title slide](assets/title-slide.png)
 
-> Concept developed at **HackATL** (Emory University) by team **Nailong & Friends**: Sasara Crowley, Shuhan Jin, Alex Cho, and Sophia Kim.
+> Concept developed at **HackATL** (Emory University) by team **Nailong & Friends**: Sasara Crowley, Shuhan Jin, Alex Cho, and Sophia Kim. The code was written afterward by Claude Code, directed by Shuhan Jin.
 
 ---
 
