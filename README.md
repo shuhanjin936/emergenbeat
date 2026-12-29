@@ -4,7 +4,7 @@
 
 ![EmergenBeat title slide](assets/title-slide.png)
 
-> Built at **HackATL** (Emory University) by team **Nailong & Friends**: Sasara Crowley, Shuhan Jin, Alex Cho, and Sophia Kim.
+> Concept developed at **HackATL** (Emory University) by team **Nailong & Friends**: Sasara Crowley, Shuhan Jin, Alex Cho, and Sophia Kim.
 
 ---
 
