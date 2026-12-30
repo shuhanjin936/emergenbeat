@@ -112,7 +112,7 @@ STEP 4  SAFETY CHECK: scan someone who never enrolled
 | Metric (margin 5.0, original in-sample reference) | Result | 95% CI |
 |---|---|---|
 | Identification correct | 417/450 = 92.7% (per seed 92.7%, 96.0%, 89.3%) | 89.9% to 94.9% |
-| Wrong-person matches | 0/450 | 0% to 0.8% |
+| Wrong-person matches | 1/450 | 0% to 1.2% |
 | Strangers accepted | 0/300 | 0% to 1.2% |
 | Verification ROC AUC, EER | 0.985, 3.3% | |
 
@@ -163,7 +163,7 @@ Want the details? Read **[docs/how-it-works.md](docs/how-it-works.md)** for the 
 
 ## Credits
 
-The original prototype (features, per-patient model, synthetic ECG data, demo and evaluation) was built at HackATL by the team above. The agent extension added in December 2026 (`agentkit/`, `emergenbeat/service.py`, `emergenbeat/mcp_server.py`, `emergenbeat/trace_eval.py`, `agent_demo.py`, `evaluate_v2.py`, and the new tests) was built by Shuhan Jin with an AI coding agent (Claude Code), then reviewed and tested by the author.
+The concept was developed at HackATL by the team above. The code was written afterward by Claude Code, directed by Shuhan Jin.
 
 ## License
 
